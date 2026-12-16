@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchtime Analytics Tool - Internal Analytics</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #1f2937;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    nav {
+      margin: 24px 0;
+      display: flex;
+      gap: 16px;
+    }
+    a {
+      color: #0f766e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .oauth-box {
+      display: none;
+      margin-top: 28px;
+      padding: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #f9fafb;
+    }
+    .oauth-box h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+    .code-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    code {
+      background: #e5e7eb;
+      padding: 6px 10px;
+      border-radius: 4px;
+      word-break: break-all;
+      font-size: 0.9rem;
+    }
+    button {
+      padding: 6px 12px;
+      border: 1px solid #0f766e;
+      background: #0f766e;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover {
+      background: #0d665f;
+    }
+    .status {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Watchtime Analytics Tool</h1>
+  <p>Private, internal software tool developed solely for retrieving and analyzing organic performance metrics (such as watch time, retention, and view counts) from authorized TikTok accounts owned or managed by the developer.</p>
+
+  <nav>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+
+  <section id="oauth-callback" class="oauth-box" aria-live="polite">
+    <h2 id="oauth-title">OAuth Authorization</h2>
+    <div class="code-row">
+      <code id="oauth-value"></code>
+      <button id="copy-btn" type="button">Copy</button>
+    </div>
+    <p id="copy-status" class="status"></p>
+  </section>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code") || params.get("auth_code");
+      var error = params.get("error");
+      var errorDesc = params.get("error_description");
+
+      if (!code && !error) {
+        return;
+      }
+
+      var box = document.getElementById("oauth-callback");
+      var titleEl = document.getElementById("oauth-title");
+      var valueEl = document.getElementById("oauth-value");
+      var copyBtn = document.getElementById("copy-btn");
+      var statusEl = document.getElementById("copy-status");
+
+      box.style.display = "block";
+
+      if (error) {
+        titleEl.textContent = "OAuth Error";
+        valueEl.textContent = errorDesc ? error + ": " + errorDesc : error;
+        copyBtn.style.display = "none";
+        return;
+      }
+
+      titleEl.textContent = "Authorization Code";
+      valueEl.textContent = code;
+
+      copyBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(code).then(function () {
+          statusEl.textContent = "Copied to clipboard.";
+        }, function () {
+          statusEl.textContent = "Copy failed — please select and copy the code manually.";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
